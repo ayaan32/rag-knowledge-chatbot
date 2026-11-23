@@ -1,0 +1,28 @@
+{"question": "How long are customer account records retained?", "source": "data_retention.md", "answer_contains": ["six", "6"]}
+{"question": "How many days do we have to complete a data subject deletion request?", "source": "data_retention.md", "answer_contains": ["30", "thirty"]}
+{"question": "What happens to scheduled deletion when a legal hold is issued?", "source": "data_retention.md", "answer_contains": ["suspend"]}
+{"question": "How long are call recordings kept?", "source": "data_retention.md", "answer_contains": ["90", "ninety"]}
+{"question": "What is the standard term of the mutual NDA?", "source": "nda_policy.md", "answer_contains": ["two", "2"]}
+{"question": "How long does Legal take to review an NDA drafted by the counterparty?", "source": "nda_policy.md", "answer_contains": ["five", "5"]}
+{"question": "Who can sign an unmodified standard NDA template?", "source": "nda_policy.md", "answer_contains": ["Director"]}
+{"question": "What is the default governing law for our NDAs?", "source": "nda_policy.md", "answer_contains": ["England"]}
+{"question": "Who must sign a contract worth £600,000?", "source": "contract_signing_authority.md", "answer_contains": ["Chief Financial Officer", "CFO"]}
+{"question": "Above what contract value is Legal review mandatory?", "source": "contract_signing_authority.md", "answer_contains": ["100,000"]}
+{"question": "How far in advance must auto-renewal reminders be set?", "source": "contract_signing_authority.md", "answer_contains": ["90", "ninety"]}
+{"question": "What is the hotel cap per night in London?", "source": "travel_expense.md", "answer_contains": ["180"]}
+{"question": "When can I book business class flights?", "source": "travel_expense.md", "answer_contains": ["Vice President"]}
+{"question": "What is the deadline for submitting expense claims?", "source": "travel_expense.md", "answer_contains": ["30", "thirty"]}
+{"question": "What is the mileage reimbursement rate?", "source": "travel_expense.md", "answer_contains": ["45p"]}
+{"question": "How many days of annual leave do full-time employees get?", "source": "leave_policy.md", "answer_contains": ["25", "twenty-five"]}
+{"question": "How many weeks of full-pay leave does a primary caregiver receive?", "source": "leave_policy.md", "answer_contains": ["26", "twenty-six"]}
+{"question": "When is a fit note required for sick leave?", "source": "leave_policy.md", "answer_contains": ["seven", "7"]}
+{"question": "What is the minimum password length?", "source": "information_security.md", "answer_contains": ["14", "fourteen"]}
+{"question": "How quickly must a lost laptop be reported?", "source": "information_security.md", "answer_contains": ["one", "1 "]}
+{"question": "Can I paste confidential data into public generative AI tools?", "source": "information_security.md", "answer_contains": ["not"]}
+{"question": "What is the gift value limit employees can accept without approval?", "source": "code_of_conduct.md", "answer_contains": ["50"]}
+{"question": "Are facilitation payments allowed?", "source": "code_of_conduct.md", "answer_contains": ["prohibited"]}
+{"question": "How many days a week can I work from home?", "source": "remote_work.txt", "answer_contains": ["three", "3"]}
+{"question": "How long can I work from another country?", "source": "remote_work.txt", "answer_contains": ["20", "twenty"]}
+{"question": "How often are Tier 1 vendors reassessed?", "source": "vendor_onboarding.pdf", "answer_contains": ["twelve", "12"]}
+{"question": "What are the standard vendor payment terms?", "source": "vendor_onboarding.pdf", "answer_contains": ["45", "forty-five"]}
+{"question": "How much notice must vendors give before using a new sub-processor?", "source": "vendor_onboarding.pdf", "answer_contains": ["30", "thirty"]}
