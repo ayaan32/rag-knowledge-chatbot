@@ -49,7 +49,7 @@ class FakeLLM:
     def _parse(user: str) -> tuple[str, list[str]]:
         q = re.search(r"Question: (.*)", user)
         question = q.group(1).strip() if q else ""
-        passages = re.findall(r"^\[(\d+)\] (.*?)(?=^\[\d+\] |^Question: |\Z)", user, re.S | re.M)
+        passages = re.findall(r'<passage id="(\d+)">\n(.*?)\n</passage>', user, re.S)
         return question, [p for _, p in passages]
 
     def complete(self, system: str, user: str, json_mode: bool = False) -> str:

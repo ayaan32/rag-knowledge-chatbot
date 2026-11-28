@@ -71,12 +71,51 @@ make eval-offline    # fake provider; checks the plumbing only
 reports answer accuracy, citation accuracy, LLM-as-judge faithfulness, and the refusal rate on unanswerable questions.
 
 ### Results
-> Run `make eval` with your OpenAI key and paste `eval/results/retrieval.md` and `eval/results/answers.json` here.
+`gpt-4o-mini` + `text-embedding-3-small`, hybrid retrieval, markdown chunking, top-k 5.
+
+**End to end** (`evaluate_answers.py`, 28 questions + 4 unanswerable):
+
+| Metric | Result |
+|---|---:|
+| Answer accuracy (expected fact present) | **28/28 (1.00)** |
+| Citation accuracy (cites the right document) | **28/28 (1.00)** |
+| Faithfulness (LLM judge) | 26/28 (0.93)\* |
+| Refusal on unanswerable questions | **4/4** |
+| Latency p50 / p95 | 1.57 s / 1.98 s |
+
+\* On manual review, both flagged answers are correct and supported by the cited passage. The judge didn't count
+"£600,000 → CFO" as supported by "£250,000 to £1,000,000 require the CFO", or "up to £50 without approval" as supported by
+"up to £50; above £50 only with manager approval". So the judge is strict about inference, which is the safer error.
+
+**Retrieval** (`evaluate_retrieval.py`, chunk size 120 / overlap 20):
+
+| Chunking | #chunks | Retriever | hit@1 | hit@5 | MRR |
+|---|---:|---|---:|---:|---:|
+| fixed | 32 | vector | 1.00 | 1.00 | 1.000 |
+| fixed | 32 | bm25 | 1.00 | 1.00 | 1.000 |
+| fixed | 32 | hybrid | 1.00 | 1.00 | 1.000 |
+| recursive | 33 | vector | 0.96 | 1.00 | 0.982 |
+| recursive | 33 | bm25 | 1.00 | 1.00 | 1.000 |
+| recursive | 33 | hybrid | 1.00 | 1.00 | 1.000 |
+| markdown | 61 | vector | 1.00 | 1.00 | 1.000 |
+| markdown | 61 | bm25 | 1.00 | 1.00 | 1.000 |
+| markdown | 61 | hybrid | 1.00 | 1.00 | 1.000 |
+
+Retrieval is saturated: with 9 short documents and document-level hits, almost every configuration scores perfectly,
+so this set can't separate the strategies. Telling them apart needs a larger corpus, harder paraphrased questions, and
+chunk-level labels. Dense retrieval latency is ~160 ms p50 (one embedding call); BM25 is ~0.1 ms.
+
+**Bugs the real-model eval caught** (both now covered by regression tests):
+1. Passages were labelled `[1]`, `[2]`… and the grader confused those labels with clause numbers inside the text
+   (it returned `4` for a chunk headed "4. Payment Terms"). Passages are now wrapped in `<passage id="N">` tags.
+2. The grader sometimes returns ids as strings (`["1"]`), which the graph silently dropped, so every question
+   was refused. The graph now accepts numeric strings.
+
 > Offline numbers (fake lexical embedder) are not meaningful for comparing strategies, because a lexical embedder favours BM25 by construction.
 
 ## Tests
 ```bash
-make test   # 25 tests: chunking, store round-trip, RRF, incremental ingest, graph routing, refusal, PDF page citations, API
+make test   # 27 tests: chunking, store round-trip, RRF, incremental ingest, graph routing, refusal, PDF page citations, API
 ```
 
 ## Project layout

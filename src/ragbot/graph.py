@@ -61,7 +61,9 @@ def build_graph(retriever, llm: LLM, top_k: int = 5, max_rewrites: int = 1):
                 idx = json.loads(raw).get("relevant", [])
             except (json.JSONDecodeError, AttributeError):
                 idx = list(range(1, len(hits) + 1))  # fail open: let the answer prompt decide
-            relevant = [hits[i - 1] for i in idx if isinstance(i, int) and 1 <= i <= len(hits)]
+            # Models return ids as ints or numeric strings ("1"); accept both, drop anything else.
+            ids = [int(i) for i in idx if isinstance(i, int) or (isinstance(i, str) and i.strip().isdigit())]
+            relevant = [hits[i - 1] for i in dict.fromkeys(ids) if 1 <= i <= len(hits)]
         return {"relevant": relevant, "timings": _timed(state, "grade_ms", t0), "trace": state["trace"] + ["grade"]}
 
     def route(state: RAGState) -> str:

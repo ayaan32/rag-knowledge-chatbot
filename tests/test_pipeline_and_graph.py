@@ -52,3 +52,29 @@ def test_pdf_answers_cite_page(service):
     assert "forty-five" in r["answer"].lower()
     assert r["citations"][0]["source"] == "vendor_onboarding.pdf"
     assert r["citations"][0]["page"] == 2
+
+
+def test_grader_string_ids_are_accepted(service):
+    """Real models sometimes return {"relevant": ["1"]}; that must not turn into a refusal."""
+    from ragbot import prompts
+    from ragbot.graph import build_graph
+    from ragbot.llm import FakeLLM
+
+    class StringIdGrader(FakeLLM):
+        def complete(self, system, user, json_mode=False):
+            if system == prompts.GRADE_SYSTEM:
+                return '{"relevant": ["1", "1", "x", "99"]}'  # string, duplicate, junk, out of range
+            return super().complete(system, user, json_mode)
+
+    graph = build_graph(service.retriever, StringIdGrader(), top_k=5)
+    state = graph.invoke({"question": "What is the minimum password length?", "rewrites": 0, "trace": [], "timings": {}})
+    assert state["trace"] == ["retrieve", "grade", "generate"]
+    assert len(state["relevant"]) == 1
+
+
+def test_passage_ids_are_not_confusable_with_clause_numbers():
+    from ragbot import prompts
+
+    ctx = prompts.format_context(["4. Payment Terms\nForty-five days.", "Other text."])
+    assert '<passage id="1">\n4. Payment Terms' in ctx
+    assert not ctx.startswith("[1]")
